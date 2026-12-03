@@ -192,9 +192,9 @@
 <body>
 
     <div class="container">
-        <a href="index.html" class="nav-back">← Volver al inicio</a>
+        <a href="index.html" class="nav-back">← Volver al inicio</a> <!--Link para volver a la pagina principal-->
 
-        <header>
+        <header> <!--Titulo-->
             <h1>Sprint 1 - Montaje</h1>
             <p class="subtitle">Proyecto Final de Sistemas Operativos · Grupo 04A · Universidad del Valle</p>
         </header>
@@ -203,9 +203,42 @@
             En este sprint nos dedicaremos a la creación de las máquinas virtuales, mostrando los comandos, la conexión de red con sus respectivas capturas.
         </div>
 
-        <section>
-            <h2>1. VM gráfica (Debian)</h2>
-            <div class="placeholder-section">
+        <section> <!--Primera seccion-->
+            <h2>1. VM gráfica (Debian)</h2> <!--Titulo-->
+            <h3>Instalamos Debian 13.8 con entorno de escritorio GNOME, realizando el particionado manual del disco virtual de 25 GiB.</h3> 
+            <table> <!--Tabla de la primera seccion-->
+                <thead>
+                    <tr>
+                        <th>Particion</th>
+                        <th>Tamaño</th>
+                        <th>Sistema de archivos</th>
+                        <th>Justificacion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>/</td>
+                        <td>14 GB</td>
+                        <td>ext4</td>
+                        <td>Almacenar el sistema operativo, aplicaciones y actualizaciones.</td>
+                    </tr>
+                    <tr>
+                        <td>swap</td>
+                        <td>2 GB</td>
+                        <td>swap</td>
+                        <td>Apoyar la memoria RAM cuando sea necesario.</td>
+                    </tr>
+                    <tr>
+                        <td>/home</td>
+                        <td>10.8 GB</td>
+                        <td>ext4</td>
+                        <td>Almacenar los archivos personales de forma independiente del sistema.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Particionado manual</h3> 
+            <!--Imagenes de la primera seccion (Consola debian)-->
+            <div class="placeholder-section"> 
                 <img src="img/capturas-vm/debian-particionado-recortado.png">
             </div>
             <div class="placeholder-section">
