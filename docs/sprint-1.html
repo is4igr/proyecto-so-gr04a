@@ -141,7 +141,7 @@
 
         th, td {
             padding: 0.9rem 1rem;
-            text-align: center;
+            text-align: left;
             border-bottom: 1px solid var(--border-color);
             vertical-align: top;
         }
@@ -156,7 +156,7 @@
         }
 
         th:last-child, td:last-child {
-            text-align: center;
+            text-align: left;
             width: 110px;
         }
 
@@ -175,6 +175,36 @@
             display: block;
             margin: 0 auto;
         }
+
+        h3{
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0.5rem;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        li::before {
+            content: "•";
+            color: red;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        p{
+            margin: 10px;
+        }
+
         @media (max-width: 650px) {
             .container {
                 padding: 1.5rem;
@@ -207,7 +237,7 @@
             <h2>1. VM gráfica (Debian)</h2> <!--Titulo-->
             <p>Instalamos Debian 13.8 con entorno de escritorio GNOME, realizando el particionado manual del disco virtual de 25 GiB.</p>
 
-            <div class="table-wrapper">
+            <div class="table-wrapper"> <!--Tabla de informacion-->
                 <table>
                     <thead>
                         <tr>
@@ -242,73 +272,363 @@
             
             <h3><br>Particionado manual</h3> 
             <!--Imagenes de la primera seccion (Consola debian)-->
-            <div class="placeholder-section"> 
+            <div class="placeholder-section"> <!--Imagen 1A-->
                 <img src="img/capturas-vm/debian-particionado-recortado.png">
             </div>
-            <div class="placeholder-section">
+            
+            <h3>Verificacion de particiones</h3>
+            <p>Verificacion de comandos</p>
+            <ul>
+                <li>date</li>
+                <li>lsblk</li>
+                <li>df -h</li>
+                <li>cat /etc/fstab</li>
+            </ul>
+
+            <div class="placeholder-section"> <!--Imagen 2A-->
                 <img src="img/capturas-vm/verificaciondeparticiones1.png">
             </div>
-            <div class="placeholder-section">
+            <div class="placeholder-section"> <!--Imagen 3A-->
                 <img src="img/capturas-vm/verificaciondeparticiones2.png">
             </div>
-            <div class="placeholder-section">
+            
+            <p>Los resultados permiten comprobar la distribución del disco, los puntos de montaje y la configuración de las particiones.</p>
+            <h3>Navegadores y editores</h3>
+            <p>Instalamos y verificamos los siguientes programas:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Programa</th>
+                            <th>Tipo</th>
+                            <th>Version</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Firefox ESR</td>
+                            <td>Navegador</td>
+                            <td>153.8.0</td>
+                        </tr>
+                        <tr>
+                            <td>Chromium</td>
+                            <td>Navegador</td>
+                            <td>156.0.8078.114</td>
+                        </tr>
+                        <tr>
+                            <td>Nano</td>
+                            <td>Editor de texto</td>
+                            <td>8.4</td>
+                        </tr>
+                        <tr>
+                            <td>GNOME Text Editor</td>
+                            <td>Editor de texto</td>
+                            <td>48.3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Comandos utilizados:</p>
+            <ul>
+                <li>firefox-esr --version</li>
+                <li>chromium --version</li>
+                <li>nano --version</li>
+                <li>gnome-text-editor --version</li>
+            </ul>
+
+            <div class="placeholder-section"> <!--Imagen 4A-->
                 <img src="img/capturas-vm/navegadores de debian.png">
             </div>
         </section>
 
         <section>
             <h2>2. VM Consola (AlmaLinux)</h2>
+            <p>Instalamos AlmaLinux 10.3 en su versión mínima, sin entorno de escritorio gráfico, con 2 CPU, 2 GiB de RAM y un disco virtual de 25 GiB.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Particion</th>
+                            <th>Tamaño</th>
+                            <th>Sistema de archivos</th>
+                            <th>Justificacion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>/</td>
+                            <td>7.45 GiB</td>
+                            <td>XFS</td>
+                            <td>Almacenar el sistema operativo y sus herramientas</td>
+                        </tr>
+                        <tr>
+                            <td>/var</td>
+                            <td>10.24 GiB</td>
+                            <td>XFS</td>
+                            <td>Reservar espacio para registros, servicios y futuras imágenes de Docker</td>
+                        </tr>
+                        <tr>
+                            <td>swap</td>
+                            <td>1.86 GiB</td>
+                            <td>swap</td>
+                            <td>Apoyar la memoria RAM</td>
+                        </tr>
+                        <tr>
+                            <td>/home</td>
+                            <td>4 GiB</td>
+                            <td>XFS</td>
+                            <td>Almacenar archivos y configuraciones del usuario</td>
+                        </tr>
+                        <tr>
+                            <td>/boot</td>
+                            <td>1 GiB</td>
+                            <td>XFS</td>
+                            <td>Almacenar el kernel y los archivos de arranque</td>
+                        </tr>
+                        <tr>
+                            <td>BIOS Boot</td>
+                            <td>2 MiB</td>
+                            <td>No aplica</td>
+                            <td>Permitir el arranque mediante BIOS en un disco GPT</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
             <div class="placeholder-section">
                 <img src="img/capturas-vm/particionadoalmalinux.png">
             </div>
-            <div class="placeholder-section">
+            <h3>Verificacion de particiones</h3>
+            <p>Verificacion de comandos</p>
+            <ul>
+                <li>date</li>
+                <li>lsblk</li>
+                <li>df -h</li>
+                <li>cat /etc/fstab</li>
+            </ul>
+            <div class="placeholder-section"> <!--Imagen 1B-->
                 <img src="img/capturas-vm/verificaciondeparticiones.png">
             </div>
-            <div class="placeholder-section">
-                <img src="img/capturas-vm/herramientas de linux 2.png">
+
+            <p>Se comprobó que las particiones fueron creadas correctamente y que los sistemas de archivos se encuentran montados.</p>
+
+            <!--Tabla de comandos-->
+            <h3>Instalacion de herramientas</h3> 
+            <p>Comando utilizado:</p>
+            <p><strong>sudo dnf install make rsync curl git wget -y</strong></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Herramienta</th>
+                            <th>Versión</th>
+                            <th>Función</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Make</td>
+                            <td>4.4.1</td>
+                            <td>Automatización de compilaciones</td>
+                        </tr>
+                        <tr>
+                            <td>Rsync</td>
+                            <td>3.5.0</td>
+                            <td>Sincronización de archivos</td>
+                        </tr>
+                        <tr>
+                            <td>Curl</td>
+                            <td>8.12.1</td>
+                            <td>Transferencia de datos</td>
+                        </tr>
+                        <tr>
+                            <td>Git</td>
+                            <td>2.52.0</td>
+                            <td>Control de versiones</td>
+                        </tr>
+                        <tr>
+                            <td>Wget</td>
+                            <td>1.24.5</td>
+                            <td>Descarga de archivos</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="placeholder-section">
+
+            <!--Lista de comandos de verificacion-->
+            <p>Comandos de verificacion</p>
+            <ul>
+                <li>make --version</li>
+                <li>rsync --version</li>
+                <li>curl --version</li>
+                <li>git --version</li>
+                <li>wget --version</li>
+            </ul>
+
+            <div class="placeholder-section"> <!--Imagen 2B-->
+                <img src="img/capturas-vm/herramientas de linux 2.png"> 
+            </div>
+            <div class="placeholder-section"> <!--Imagen 3B-->
                 <img src="img/capturas-vm/herramientas de linux 1.png">
             </div>
         </section>
 
         <section>
             <h2>3. Red</h2>
-            <div class="placeholder-section">
+            <h2>Configuramos dos adaptadores de red en cada máquina virtual</h2>
+
+            <!--tabla de los adaptadores-->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Adaptador</th>
+                            <th>Modo</th>
+                            <th>Función</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Adaptador 1</td>
+                            <td>NAT</td>
+                            <td>Acceso a internet</td>
+                        </tr>
+                        <tr>
+                            <td>Adaptador 2</td>
+                            <td>Solo anfitrión</td>
+                            <td>Comunicación entre las máquinas virtuales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!--Tabla de las direcciones IP-->
+            <h3>Direcciones IP</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Máquina virtual</th>
+                            <th>NAT</th>
+                            <th>Solo anfitrión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Debian</td>
+                            <td>10.0.2.15</td>
+                            <td>192.168.56.101</td>
+                        </tr>
+                        <tr>
+                            <td>AlmaLinux</td>
+                            <td>10.0.2.15</td>
+                            <td>192.168.56.102</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!--Lista de comandos utilizados-->
+            <p>Comandos utilizados</p>
+            <ul>
+                <li>date</li>
+                <li>ip a</li>
+            </ul>
+
+            <div class="placeholder-section"> <!--Imagen 1C-->
                 <img src="img/capturas-vm/debian ip.png">
             </div>
-            <div class="placeholder-section">
+
+            <p>La evidencia de las direcciones IP de AlmaLinux está pendiente de incorporarse al repositorio</p>
+            <h3>Comunicación desde Debian hacia AlmaLinux</h3>
+            <p>Comando:</p>
+            <p><strong>ping -c 4 192.168.56.102</strong></p>
+
+            <div class="placeholder-section"> <!--Imagen 2C-->
                 <img src="img/capturas-vm/ping desde debian.png">
             </div>
-            <div class="placeholder-section">
+
+            <h3>Comunicación de Alma linux a Debian</h3>
+            <p>Comando:</p>
+            <p><strong>ping -c 4 192.168.56.101</strong></p>
+
+            <div class="placeholder-section"> <!--Imagen 3C-->
                 <img src="img/capturas-vm/ping desde debian.png">
             </div>
-            <div class="placeholder-section">
+
+            <p>Las pruebas de comunicación fueron exitosas en ambos sentidos, con cuatro paquetes enviados, cuatro recibidos y un 0 % de pérdida.</p>
+            <h3>Verificación de internet</h3>
+            <p>Comando utilizado en Debian:</p>
+            <p><strong>ping -c 4 deb.debian.org</strong></p>
+
+            <div class="placeholder-section"> <!--Imagen 4C-->
                 <img src="img/capturas-vm/ping desde linux.png">
             </div>
-            <div class="placeholder-section">
+            <div class="placeholder-section"> <!--Imagen 5C-->
                 <img src="img/capturas-vm/debian conectividad.png">
             </div>
+
+            <p>Se comprobó el acceso a internet y la comunicación con AlmaLinux</p>
+            <h3>Solución de problemas de red</h3>
+            <p>Durante la configuración de Debian encontramos que un mismo perfil de NetworkManager estaba siendo utilizado por las dos interfaces, lo que impedía mantener ambas conexiones activas simultáneamente</p>
+            <p>Creamos un perfil independiente para NAT mediante los comandos:</p>
+            <div class="placeholder-section">
+                <p><strong>sudo nmcli connection add type ethernet ifname enp0s3 con-name NAT ipv4.method auto</strong></p>
+                <p><strong>sudo nmcli connection up NAT</strong></p>
+            </div>
+            <P>Después verificamos que ambas interfaces tuvieran una dirección IP y realizamos nuevamente las pruebas de conectividad.</P>
         </section>
 
         <section>
             <h2>4. SSH</h2>
+            <p>Instalamos y habilitamos el servidor OpenSSH en AlmaLinux</p>
+            
+            <!--Lista de comandos utilizados-->
+            <p>Comandos utilizados</p>
+            <ul>
+                <li>sudo dnf install openssh-server -y</li>
+                <li>sudo systemctl enable --now sshd</li>
+                <li>sudo systemctl status sshd</li>
+            </ul>
+
+            <!--otra informacion-->
+        <p>Desde Debian realizamos la conexión remota</p>
+        <div class="placeholder-section">
+            <p><strong>ssh david@192.168.56.102</strong></p>
+        </div>
+
+        <!--Lista-->
+            <p>Una vez iniciada la sesión, ejecutamos</p>
+            <ul>
+                <li>hostname</li>
+                <li>date</li>
+                <li>whoami</li>
+            </ul>
             <div class="placeholder-section">
                 <img src="img/capturas-vm/conexionssh.png">
             </div>
+            <p>La conexión fue exitosa. Desde la máquina gráfica Debian conseguimos acceder remotamente a AlmaLinux utilizando el usuario david</p>
         </section>
 
         <section>
             <h2>5. Capturas</h2>
             <div class="placeholder-section">
-                Esto aun esta incompleto
+                Se debe crear una instantánea por cada máquina virtual, denominada instalacion-limpia, con el sistema operativo apagado. Estado: pendiente de realizar.
+            </div>
+        </section>
+        <section>
+
+            <h2>6. Código de verificación del Sprint 1</h2>
+            <div class="placeholder-section">
+                Estado: pendiente de localizar el código publicado por el docente en el campus virtual.
+                El código deberá guardarse en el archivo codigo_sprint1.txt en el directorio personal del usuario principal de ambas máquinas virtuales.
             </div>
         </section>
 
         <section>
-            <h2>6. Link del video</h2>
+            <h2>7. Link del video</h2>
             <div class="placeholder-section">
-                Esto aun esta incompleto.
+                Duración máxima: 3 minutos.
+                Estado: pendiente de incorporar el enlace del video de YouTube.
             </div>
         </section>
 
@@ -342,6 +662,14 @@
                     </tbody>
                 </table>
             </div>
+        </section>
+
+        <section>
+            <h2>9. Link del video</h2>
+            <div class="placeholder-section">
+                Se completó la instalación de Debian y AlmaLinux, se verificaron sus particiones y herramientas, y se consiguió establecer comunicación entre ambos sistemas mediante ping y SSH.
+            </div>
+            <p>Quedan pendientes las instantáneas, el código de verificación y la incorporación del video.</p>
         </section>
     </div>
 
