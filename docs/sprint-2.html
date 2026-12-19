@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint 2 - Servicios · Grupo 04A</title>
+    <style>
+        :root {
+            --primary-color: #c8102e; /* Rojo institucional Univalle */
+            --secondary-color: #1e293b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            --link-color: #0284c7;
+            --link-hover: #0369a1;
+            --code-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-back:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .intro-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .placeholder-section {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #64748b;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            margin: 1rem 0;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85em;
+            color: #0f172a;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+        }
+
+        th:last-child, td:last-child {
+            text-align: left;
+            width: 110px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        h3 {
+            margin-top: 12px;
+            margin-bottom: 12px;
+            color: var(--secondary-color);
+        }
+
+        h4 {
+            margin-top: 10px;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0.5rem;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            th, td {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="nav-back">← Volver al inicio</a>
+
+        <header>
+            <h1>Sprint 2 - Servicios</h1>
+            <p class="subtitle">Grupo 04A - Sistemas Operativos · Universidad del Valle</p>
+        </header>
+
+        <div class="intro-box">
+            Durante este sprint nos dedicaremos a trabajar y explorar de diferentes formas las máquinas virtuales.
+        </div>
+
+        <section>
+            <h2>1. Usuarios y grupos</h2>
+            <p>Creamos los usuarios de david e is4igr en AlmaLinux y los añadimos al grupo proyecto.</p>
+
+            <h3>Paso 1 - Crear los usuarios</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p1-s1-c1.jpg" alt="Paso 1 - Crear los usuarios 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p1-s1-c2.jpg" alt="Paso 1 - Crear los usuarios 2">
+            </div>
+
+            <h3>Paso 2 - Crear el grupo y añadir los usuarios</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p1-s2-c1.jpg" alt="Paso 2 - Crear el grupo 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p1-s2-c2.jpg" alt="Paso 2 - Crear el grupo 2">
+            </div>
+
+            <h3>Paso 3 - Añadir permisos de usuario</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p1-s2-c1.jpg" alt="Paso 3 - Añadir permisos de usuario">
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Sudo y permisos</h2>
+            <p>Un usuario con sudo y otro sin sudo, al que se le niega. Un ejemplo de chmod y otro de chown.</p>
+
+            <h3>Paso 1 - Retirar el sudo</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p2-s1-c1.jpg" alt="Paso 1 - Retirar el sudo">
+            </div>
+
+            <h3>Paso 2 - Ejemplo de chmod y chown</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p2-s2-c1.jpg" alt="Paso 2 - Ejemplo de chmod y chown">
+            </div>
+
+            <p>El grupo de administradores de nuestra distribución es <code>wheel</code>.</p>
+        </section>
+
+        <section>
+            <h2>3. Firewall</h2>
+            <p>Activarlo con SSH permitido y lo demás negado. Levantar un servidor en el puerto 8080 de la consola: curl desde la VM gráfica falla; se abre el 8080 y curl responde.</p>
+
+            <h3>Paso 1 - Activar el firewall en AlmaLinux con SSH permitido y lo demás cerrado</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p3-s1-c1.jpg" alt="Paso 1 - Activar el firewall">
+            </div>
+
+            <h3>Paso 2 - Levantar un servidor en el puerto 8080 en AlmaLinux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p3-s2-c1.jpg" alt="Paso 2 - Levantar servidor en puerto 8080">
+            </div>
+
+            <h3>Paso 3 - Primer curl desde Debian (Fallido)</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p3-s3-c1.jpg" alt="Paso 3 - Primer curl fallido">
+            </div>
+
+            <h3>Paso 4 - Abrir el puerto 8080 en AlmaLinux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p3-s4-c1.jpg" alt="Paso 4 - Abrir el puerto 8080">
+            </div>
+
+            <h3>Paso 5 - Segundo curl desde Debian (Exitoso)</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p3-s5-c1.jpg" alt="Paso 5 - Segundo curl exitoso">
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Llave SSH y actualización</h2>
+            <p>Generar el par de llaves en la VM gráfica, copiar la pública a la consola y entrar sin contraseña. Actualizar el sistema.</p>
+
+            <h3>Paso 1 - Generar el par de llaves SSH en Debian (VM Gráfica)</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s1-c1.jpg" alt="Paso 1 - Generar par de llaves SSH">
+            </div>
+
+            <h3>Paso 2 - Copiar la llave pública hacia AlmaLinux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s2-c1.jpg" alt="Paso 2 - Copiar llave pública">
+            </div>
+
+            <h3>Paso 3 - Entrar por SSH sin contraseña</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s3-c1.jpg" alt="Paso 3 - Entrar por SSH sin contraseña">
+            </div>
+
+            <h3>Paso 4 - Actualizar el sistema</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s4-c1.jpg" alt="Paso 4 - Actualizar el sistema 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s4-c2.jpg" alt="Paso 4 - Actualizar el sistema 2">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s4-c3.jpg" alt="Paso 4 - Actualizar el sistema 3">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s4-c4.jpg" alt="Paso 4 - Actualizar el sistema 4">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p4-s4-c5.jpg" alt="Paso 4 - Actualizar el sistema 5">
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Script gráfico</h2>
+            <p>Script en Bash que haga una tarea útil con archivos: una función, un if, un ciclo y comentarios. Se ejecuta desde un lanzador .desktop con ícono, en el escritorio o en el menú de aplicaciones.</p>
+
+            <h3>Paso 1 - Crear el script en Bash con todos los requisitos</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s1-c1.jpg" alt="Paso 1 - Crear script en Bash 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s1-c2.jpg" alt="Paso 1 - Crear script en Bash 2">
+            </div>
+
+            <h3>Paso 2 - Crear el lanzador .desktop en el menú de aplicaciones</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s2-c1.jpg" alt="Paso 2 - Crear lanzador .desktop 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s3-c1.jpg" alt="Paso 2 - Crear lanzador .desktop 2">
+            </div>
+
+            <h3>Paso 3 - Ejecutar desde el menú y tomar las evidencias</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s4-c1.jpg" alt="Paso 3 - Evidencia de ejecución 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p5-s4-c2.jpg" alt="Paso 3 - Evidencia de ejecución 2">
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Script de consola</h2>
+            <p>Con un argumento, validaciones, mensajes claros y código de salida distinto de cero si falla.</p>
+
+            <h3>Paso 1 - Crear el script de respaldo en AlmaLinux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p6-s1-c1.jpg" alt="Paso 1 - Script de respaldo 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p6-s1-c2.jpg" alt="Paso 1 - Script de respaldo 2">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p6-s1-c3.jpg" alt="Paso 1 - Script de respaldo 3">
+            </div>
+
+            <h3>Paso 2 - Dar permisos de ejecución y probar el script</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p6-s2-c1.jpg" alt="Paso 2 - Permisos y pruebas del script">
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Procesos</h2>
+            <p>Realizar varios procesos en la máquina virtual.</p>
+
+            <h3>Paso 1 - Lanzar un proceso de prueba en segundo plano</h3>
+            <p>Crear y asesinar procesos en segundo plano.</p>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p7-s1-c1.jpg" alt="Paso 1 - Proceso en segundo plano">
+            </div>
+
+            <h3>Paso 2 - Crear el programa del proceso zombi</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p7-s2-c1.jpg" alt="Paso 2 - Programa del proceso zombi">
+            </div>
+
+            <h3>Paso 3 - Mostrar los procesos, estados (R, S, T, Z)</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p7-s3-c1.jpg" alt="Paso 3 - Estados de los procesos">
+            </div>
+
+            <h3>Paso 4 - Comandos faltantes (pstree, pgrep, pkill, nice, top y /proc)</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p7-s4-c1.jpg" alt="Paso 4 - Comandos de procesos 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p7-s5-c1.jpg" alt="Paso 4 - Comandos de procesos 2">
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Docker Engine</h2>
+
+            <h3>Paso 1 - Instalar Docker Engine en AlmaLinux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s1-c1.jpg" alt="Paso 1 - Instalar Docker Engine 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s1-c2.jpg" alt="Paso 1 - Instalar Docker Engine 2">
+            </div>
+
+            <h3>Paso 2 - Instala Docker Engine, CLI, containerd y los plugins</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s2-c1.jpg" alt="Paso 2 - Docker CLI y containerd 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s2-c2.jpg" alt="Paso 2 - Docker CLI y containerd 2">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s2-c3.jpg" alt="Paso 2 - Docker CLI y containerd 3">
+            </div>
+
+            <h3>Paso 3 - Habilitar e iniciar el servicio Docker</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s3-c1.jpg" alt="Paso 3 - Habilitar e iniciar Docker">
+            </div>
+
+            <h3>Paso 4 - Agregar tu usuario al grupo docker</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s4-c1.jpg" alt="Paso 4 - Agregar usuario al grupo docker 1">
+            </div>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s4-c2.jpg" alt="Paso 4 - Agregar usuario al grupo docker 2">
+            </div>
+
+            <h3>Paso 5 - Otras evidencias</h3>
+
+            <h4>1. Versión de Docker</h4>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s5-c1.jpg" alt="Versión de Docker">
+            </div>
+
+            <h4>2. Correr el contenedor de prueba</h4>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s5-c2.jpg" alt="Contenedor de prueba">
+            </div>
+
+            <h4>3. Mostrar dónde guarda Docker sus datos</h4>
+            <div class="placeholder-section">
+                <img src="img/capvm-2/p8-s5-c3.jpg" alt="Directorio de datos de Docker">
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Lo que hizo cada integrante en este sprint</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Integrante</th>
+                            <th>Qué hizo</th>
+                            <th>Commits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Andres</strong></td>
+                            <td>Creó las páginas del sitio y revisó la ficha</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Isaí</strong></td>
+                            <td>Trabajo con las dos VMs, la red, SSH y las instantáneas y subió las capturas al sitio</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Resultados del sprint</h2>
+            <div class="placeholder-section">
+                Se consiguió establecer comunicación entre ambos sistemas mediante ping y SSH, se logró ejecutar código Python, crear y matar procesos, y la instalación de Docker.
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
