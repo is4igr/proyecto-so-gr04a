@@ -49,6 +49,9 @@
 ![IMG](capvm-3/docker_rm.png)
 
 # Docker Hub
+**README de la imagen publicada**
+
+![IMG](capvm-3/dockerhub_readme.png)
 
 **Docker tag**
 
