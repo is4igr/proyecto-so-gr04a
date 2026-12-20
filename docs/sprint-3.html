@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sprint 3 - Cierre · Grupo 04A</title>
+
     <style>
         :root {
-            --primary-color: #c8102e; /* Rojo institucional Univalle */
+            --primary-color: #c8102e;
             --secondary-color: #1e293b;
             --bg-color: #f8fafc;
             --card-bg: #ffffff;
@@ -72,15 +73,6 @@
             font-weight: 500;
         }
 
-        .intro-box {
-            background-color: #f8fafc;
-            border-left: 4px solid var(--primary-color);
-            padding: 1rem 1.25rem;
-            margin-bottom: 2rem;
-            border-radius: 0 8px 8px 0;
-            color: var(--secondary-color);
-        }
-
         h2 {
             color: var(--secondary-color);
             font-size: 1.4rem;
@@ -88,6 +80,12 @@
             margin-bottom: 1rem;
             padding-bottom: 0.4rem;
             border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            margin-top: 12px;
+            margin-bottom: 12px;
+            color: var(--secondary-color);
         }
 
         .placeholder-section {
@@ -127,6 +125,31 @@
             color: inherit;
         }
 
+        img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
         .table-wrapper {
             overflow-x: auto;
             margin-top: 1rem;
@@ -144,89 +167,27 @@
             padding: 0.9rem 1rem;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
-            vertical-align: top;
         }
 
         th {
             background-color: var(--secondary-color);
             color: #ffffff;
             font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.82rem;
-            letter-spacing: 0.05em;
-        }
-
-        th:last-child, td:last-child {
-            text-align: left;
-            width: 110px;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
         }
 
         tr:nth-child(even) {
             background-color: #f1f5f9;
         }
 
-        img {
-            max-width: 100%;
-            max-height: 500px;
-            width: auto;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        h3 {
-            margin-top: 12px;
-            margin-bottom: 12px;
-            color: var(--secondary-color);
-        }
-
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: var(--link-hover);
-            text-decoration: underline;
-        }
-
-        ul {
-            list-style-type: none;
-            padding-left: 0.5rem;
-            margin-top: 10px;
-        }
-
-        li {
-            margin-bottom: 0.6rem;
-            position: relative;
-            padding-left: 1.2rem;
-        }
-
-        li::before {
-            content: "•";
-            color: var(--primary-color);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        p {
-            margin: 10px 0;
-        }
-
         @media (max-width: 650px) {
             .container {
                 padding: 1.5rem;
             }
+
             h1 {
                 font-size: 1.6rem;
             }
+
             th, td {
                 padding: 0.7rem;
                 font-size: 0.9rem;
@@ -234,9 +195,11 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
+
         <a href="index.html" class="nav-back">← Volver al inicio</a>
 
         <header>
@@ -244,91 +207,208 @@
             <p class="subtitle">Proyecto Final de Sistemas Operativos · Grupo 04A · Universidad del Valle</p>
         </header>
 
+        <!-- DOCKERFILE -->
+
         <section>
+
             <h2>Dockerfile</h2>
 
             <h3>Servicio Docker activo</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_servicio_activo.png" alt="Servicio Docker activo">
             </div>
 
             <h3>Creación del Dockerfile</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/sprint3-dockerfile.png" alt="Creación del Dockerfile">
             </div>
 
+            <p>
+                <a href="https://github.com/is4igr/proyecto-so-gr04a/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer">
+                    Ver archivo Dockerfile
+                </a>
+            </p>
+
             <h3>Construcción de la imagen</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_build.png" alt="Construcción de la imagen">
             </div>
+
         </section>
 
+        <!-- CONTENEDOR -->
+
         <section>
+
             <h2>Contenedor</h2>
 
             <h3>Verificación de Rocky Linux</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/rockylinux.png" alt="Verificación de Rocky Linux">
             </div>
 
             <h3>Verificación de herramientas instaladas</h3>
+
             <div class="placeholder-section">
-                <img src="img/capvm-3/herramientas_contenedor.png" alt="Verificación de herramientas instaladas">
+                <img src="img/capvm-3/herramientas_contenedor.png" alt="Herramientas instaladas">
             </div>
 
             <h3>Docker ps</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_ps.png" alt="Docker ps">
             </div>
 
             <h3>Docker exec</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_exec.png" alt="Docker exec">
             </div>
 
             <h3>Docker logs</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_logs.png" alt="Docker logs">
             </div>
 
             <h3>Docker inspect</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_inspect.png" alt="Docker inspect">
             </div>
 
             <h3>Docker stop</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_stop.png" alt="Docker stop">
             </div>
 
             <h3>Docker rm</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_rm.png" alt="Docker rm">
             </div>
+
         </section>
 
+        <!-- DOCKER HUB -->
+
         <section>
+
             <h2>Docker Hub</h2>
 
             <h3>Docker tag</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_tag.png" alt="Docker tag">
             </div>
 
             <h3>Docker push</h3>
+
             <div class="placeholder-section">
                 <img src="img/capvm-3/docker_push.png" alt="Docker push">
             </div>
 
-            <p><a href="https://hub.docker.com/r/davihen2007/g04a-rocky" target="_blank" rel="noopener noreferrer">Repositorio de Docker Hub</a></p>
+            <h3>Eliminación de la imagen local</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/docker_rmi.png" alt="Docker rmi">
+            </div>
+
+            <h3>Descarga de la imagen desde Docker Hub</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/docker_pull.png" alt="Docker pull">
+            </div>
+
+            <h3>README de Docker Hub</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/dockerhub_readme.png" alt="README de Docker Hub">
+            </div>
+
+            <h3>Comando para descargar la imagen</h3>
+
+            <pre><code>docker pull davihen2007/g04a-rocky:1.0</code></pre>
+
+            <h3>Comando para ejecutar la imagen</h3>
+
+            <pre><code>docker run -it davihen2007/g04a-rocky:1.0</code></pre>
+
+            <p>
+                <a href="https://hub.docker.com/r/davihen2007/g04a-rocky" target="_blank" rel="noopener noreferrer">
+                    Repositorio público de Docker Hub
+                </a>
+            </p>
+
         </section>
 
+        <!-- KUBERNETES -->
+
         <section>
+
             <h2>Kubernetes</h2>
+
+            <h3>Instalación y versión de Minikube</h3>
+
             <div class="placeholder-section">
-                Pendiente.
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/minikube_version.png" alt="Versión de Minikube">
             </div>
+
+            <h3>Inicio del clúster de Kubernetes</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/minikube_start.png" alt="Inicio de Minikube">
+            </div>
+
+            <h3>Verificación del estado de Kubernetes y sus nodos</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_nodos.png" alt="Nodos de Kubernetes">
+            </div>
+
+            <h3>Creación del archivo deployment.yaml</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_yaml.png" alt="Archivo YAML">
+            </div>
+
+            <p>
+                <a href="https://github.com/is4igr/proyecto-so-gr04a/blob/main/deployment.yaml" target="_blank" rel="noopener noreferrer">
+                    Ver archivo deployment.yaml
+                </a>
+            </p>
+
+            <h3>Creación de dos pods</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_2pods.png" alt="Dos pods">
+            </div>
+
+            <h3>Verificación de Git y usuario dentro del pod</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_exec.png" alt="Kubernetes exec">
+            </div>
+
+            <h3>Escalamiento de dos a cuatro pods</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_4pods.png" alt="Cuatro pods">
+            </div>
+
+            <h3>Eliminación y recuperación automática de un pod</h3>
+
+            <div class="placeholder-section">
+                <img src="https://raw.githubusercontent.com/is4igr/proyecto-so-gr04a/main/capvm-3/kubernetes_recuperacion.png" alt="Recuperación del pod">
+            </div>
+
         </section>
+
     </div>
 
 </body>
