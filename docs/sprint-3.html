@@ -1,8 +1,335 @@
 <!DOCTYPE html>
-<html lang=es>
-  <head>
-  </head>
-  <body>
-    <h1>Hola mundo</h1>
-  </body>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint 3 - Cierre · Grupo 04A</title>
+    <style>
+        :root {
+            --primary-color: #c8102e; /* Rojo institucional Univalle */
+            --secondary-color: #1e293b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            --link-color: #0284c7;
+            --link-hover: #0369a1;
+            --code-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-back:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .intro-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .placeholder-section {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #64748b;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            margin: 1rem 0;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85em;
+            color: #0f172a;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+        }
+
+        th:last-child, td:last-child {
+            text-align: left;
+            width: 110px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        h3 {
+            margin-top: 12px;
+            margin-bottom: 12px;
+            color: var(--secondary-color);
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0.5rem;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            th, td {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="nav-back">← Volver al inicio</a>
+
+        <header>
+            <h1>Sprint 3 - Cierre</h1>
+            <p class="subtitle">Proyecto Final de Sistemas Operativos · Grupo 04A · Universidad del Valle</p>
+        </header>
+
+        <section>
+            <h2>Dockerfile</h2>
+
+            <h3>Servicio Docker activo</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_servicio_activo.png" alt="Servicio Docker activo">
+            </div>
+
+            <h3>Creación del Dockerfile</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/sprint3-dockerfile.png" alt="Creación del Dockerfile">
+            </div>
+
+            <h3>Construcción de la imagen</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_build.png" alt="Construcción de la imagen">
+            </div>
+        </section>
+
+        <section>
+            <h2>Contenedor</h2>
+
+            <h3>Verificación de Rocky Linux</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/rockylinux.png" alt="Verificación de Rocky Linux">
+            </div>
+
+            <h3>Verificación de herramientas instaladas</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/herramientas_contenedor.png" alt="Verificación de herramientas instaladas">
+            </div>
+
+            <h3>Docker ps</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_ps.png" alt="Docker ps">
+            </div>
+
+            <h3>Docker exec</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_exec.png" alt="Docker exec">
+            </div>
+
+            <h3>Docker logs</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_logs.png" alt="Docker logs">
+            </div>
+
+            <h3>Docker inspect</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_inspect.png" alt="Docker inspect">
+            </div>
+
+            <h3>Docker stop</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_stop.png" alt="Docker stop">
+            </div>
+
+            <h3>Docker rm</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_rm.png" alt="Docker rm">
+            </div>
+        </section>
+
+        <section>
+            <h2>Docker Hub</h2>
+
+            <h3>Docker tag</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_tag.png" alt="Docker tag">
+            </div>
+
+            <h3>Docker push</h3>
+            <div class="placeholder-section">
+                <img src="img/capvm-3/docker_push.png" alt="Docker push">
+            </div>
+
+            <p><a href="https://hub.docker.com/r/davihen2007/g04a-rocky" target="_blank" rel="noopener noreferrer">Repositorio de Docker Hub</a></p>
+        </section>
+
+        <section>
+            <h2>Kubernetes</h2>
+            <div class="placeholder-section">
+                Pendiente.
+            </div>
+        </section>
+    </div>
+
+</body>
 </html>
